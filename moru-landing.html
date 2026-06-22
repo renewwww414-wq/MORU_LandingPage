@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일본은 다르게 판다 · MORU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF1EE;
+  --cream-2:#FCE9E6;
+  --ink:#3A3238;
+  --ink-soft:#5A4F55;
+  --pink:#E84B8A;
+  --pink-soft:#F7B8D2;
+  --pink-pale:#FCDCE8;
+  --green:#5BB98C;
+  --gold:#E8B84B;
+  --line:#F1C5D6;
+  --card:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Gowun Dodum',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+.pixel{font-family:'DotGothic16',monospace}
+
+/* 떨어지는 꽃잎 */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-20px;width:14px;height:14px;opacity:.7;animation:fall linear infinite}
+.petal svg{width:100%;height:100%}
+@keyframes fall{
+  0%{transform:translateY(-20px) translateX(0) rotate(0deg);opacity:0}
+  10%{opacity:.8}
+  100%{transform:translateY(105vh) translateX(60px) rotate(360deg);opacity:.3}
+}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+
+/* HERO */
+header{padding:56px 0 30px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:6px 16px;border-radius:20px;font-size:13px;letter-spacing:1px;margin-bottom:24px}
+.brand .dot{width:8px;height:8px;background:var(--pink-soft);image-rendering:pixelated}
+h1.title{font-size:clamp(34px,7vw,58px);line-height:1.15;letter-spacing:-1px;margin-bottom:10px}
+h1.title .hl{color:var(--pink)}
+.sub{font-size:clamp(15px,2.6vw,18px);color:var(--ink-soft);margin-top:14px}
+.jp{font-family:'DotGothic16',monospace;color:var(--pink);font-size:15px;margin-top:6px;letter-spacing:1px}
+
+/* 픽셀 벚꽃 장식 */
+.sakura-row{display:flex;justify-content:center;gap:14px;margin:22px 0 8px}
+.sakura{width:26px;height:26px;image-rendering:pixelated}
+
+/* QUIZ */
+.quiz-intro{text-align:center;margin:46px 0 26px}
+.eyebrow{display:inline-block;background:var(--pink-pale);color:var(--pink);font-size:13px;padding:5px 14px;border-radius:14px;margin-bottom:14px;letter-spacing:1px}
+h2{font-size:clamp(24px,4.5vw,32px);letter-spacing:-.5px}
+.quiz-intro p{color:var(--ink-soft);margin-top:10px;font-size:15px}
+
+.quiz-card{
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:18px;
+  padding:26px 24px;
+  margin-bottom:22px;
+  box-shadow:6px 6px 0 var(--pink-soft);
+}
+.q-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.q-num{font-family:'DotGothic16',monospace;background:var(--pink);color:#fff;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:16px;flex-shrink:0}
+.q-term{font-family:'DotGothic16',monospace;font-size:22px;color:var(--pink)}
+.q-text{font-size:16px;margin:8px 0 18px;color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{
+  text-align:left;background:var(--cream);border:2px solid var(--line);
+  border-radius:12px;padding:12px 16px;font-family:inherit;font-size:15px;
+  color:var(--ink);cursor:pointer;transition:.15s;
+}
+.opt:hover{border-color:var(--pink-soft);transform:translateX(3px)}
+.opt.correct{background:#E8F6EE;border-color:var(--green);color:#2C7a52;font-weight:bold}
+.opt.wrong{background:#FDEAEA;border-color:#E07A7A;color:#B33}
+.opt:disabled{cursor:default}
+.explain{
+  margin-top:16px;background:var(--pink-pale);border-radius:12px;padding:14px 16px;
+  font-size:14px;color:var(--ink);display:none;line-height:1.65;
+}
+.explain.show{display:block;animation:pop .25s ease}
+.explain b{color:var(--pink)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 미끼 (강의 연결) */
+.tease{
+  text-align:center;background:linear-gradient(135deg,var(--ink),#4a4046);
+  color:#fff;border-radius:18px;padding:40px 28px;margin:34px 0 60px;
+  position:relative;overflow:hidden;
+}
+.tease .pxheart{font-size:24px;display:block;margin-bottom:10px}
+.tease h3{font-size:clamp(20px,4vw,26px);line-height:1.4;margin-bottom:8px}
+.tease h3 .hl{color:var(--pink-soft)}
+.tease p{color:#E6D8DD;font-size:15px;max-width:480px;margin:0 auto}
+.cta{
+  display:inline-block;margin-top:22px;background:var(--pink);color:#fff;
+  font-family:'DotGothic16',monospace;font-size:17px;letter-spacing:1px;
+  padding:15px 38px;border-radius:30px;text-decoration:none;
+  box-shadow:0 6px 0 #b83269;transition:.12s;
+}
+.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 #b83269}
+.cta:active{transform:translateY(6px);box-shadow:0 0 0 #b83269}
+
+/* 강의 본문 섹션 */
+section{margin-bottom:54px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.sec-head .px{width:22px;height:22px;image-rendering:pixelated}
+.sec-head h2{font-size:clamp(21px,4vw,27px)}
+
+/* 근거 */
+.why{background:var(--cream-2);border-radius:16px;padding:26px 24px;border:2px dashed var(--pink-soft)}
+.why .bubble{font-family:'DotGothic16',monospace;font-size:15px;color:var(--pink);margin-bottom:6px}
+.why p{font-size:15px;color:var(--ink-soft)}
+.why p+p{margin-top:12px}
+.why .big{font-size:17px;color:var(--ink);font-weight:bold;line-height:1.5}
+
+/* 차별점 3 */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.diff{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
+.diff .ico{font-size:30px;margin-bottom:10px}
+.diff .n{font-family:'DotGothic16',monospace;color:var(--pink);font-size:13px;margin-bottom:6px}
+.diff h4{font-size:16px;margin-bottom:8px;line-height:1.4}
+.diff p{font-size:13px;color:var(--ink-soft);line-height:1.6}
+
+/* 산출물 */
+.outputs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.out{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px 18px}
+.out .ico{font-size:26px;flex-shrink:0;line-height:1}
+.out h4{font-size:15px;margin-bottom:3px}
+.out p{font-size:13px;color:var(--ink-soft)}
+
+/* 최종 CTA */
+.final{text-align:center;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:42px 28px;box-shadow:6px 6px 0 var(--pink-soft)}
+.final h2{margin-bottom:8px}
+.final p{color:var(--ink-soft);margin-bottom:8px}
+.final .note{font-family:'DotGothic16',monospace;font-size:13px;color:var(--pink);margin-top:18px}
+
+footer{text-align:center;padding:30px 0 50px;color:var(--ink-soft);font-size:13px}
+footer .torii{font-size:22px;margin-bottom:8px;display:block}
+
+@media(max-width:640px){
+  .diff-grid{grid-template-columns:1fr}
+  .outputs{grid-template-columns:1fr}
+  .quiz-card{box-shadow:4px 4px 0 var(--pink-soft)}
+}
+@media(prefers-reduced-motion:reduce){
+  .petal{animation:none;display:none}
+}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header>
+    <div class="brand"><span class="dot"></span> moru ／ 日本市場マーケティング</div>
+    <div class="sakura-row" id="sakuraRow"></div>
+    <h1 class="title">일본어는 되는데,<br><span class="hl">파는 법</span>은 모르는 당신에게</h1>
+    <p class="sub">한국 마케터를 위한 일본 현지 마케팅 실무 과정</p>
+    <p class="jp">日本市場に、やさしく届く。</p>
+  </header>
+
+  <!-- QUIZ INTRO -->
+  <div class="quiz-intro">
+    <span class="eyebrow">⚡ 일본 마케팅 신조어 퀴즈</span>
+    <h2>이 단어들, 몇 개나 아세요?</h2>
+    <p>일본 현지 마케터들이 매일 쓰는 말이에요.<br>JLPT엔 안 나오죠.</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-card">
+    <div class="q-head"><div class="q-num pixel">Q1</div><div class="q-term">タイパ</div></div>
+    <p class="q-text">SNS 광고 카피에 단골로 등장하는 이 말, 무슨 뜻일까요?</p>
+    <div class="opts" data-answer="1">
+      <button class="opt">① 타이밍이 좋다 (좋은 시기)</button>
+      <button class="opt">② 시간 대비 효율 (타임 퍼포먼스)</button>
+      <button class="opt">③ 타이핑 속도가 빠르다</button>
+    </div>
+    <div class="explain">
+      <b>정답 ② 타임 퍼포먼스(タイムパフォーマンス).</b> コスパ(가성비)에서 진화한 신조어로, "이거 보는 데 쓴 시간이 아깝지 않다"가 일본 Z세대 구매의 핵심 기준이에요. 일본용 광고 카피는 「タイパ最強」 한 줄로 클릭률이 갈립니다.
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card">
+    <div class="q-head"><div class="q-num pixel">Q2</div><div class="q-term">ステマ</div></div>
+    <p class="q-text">일본 인플루언서 섭외 메일을 쓸 때 절대 시키면 안 되는 게 이거예요. 뭘까요?</p>
+    <div class="opts" data-answer="0">
+      <button class="opt">① 광고를 광고가 아닌 척 올리는 것 (스텔스 마케팅)</button>
+      <button class="opt">② 스테이지 마케팅 (오프라인 행사)</button>
+      <button class="opt">③ 스테디셀러 만들기</button>
+    </div>
+    <div class="explain">
+      <b>정답 ① 스텔스 마케팅(ステルスマーケティング).</b> 2023년 10월부터 일본은 ステマ를 <b>법으로 규제</b>합니다. PR이면 「#PR」를 반드시 표기해야 해요. 모르고 한국식으로 "자연스럽게 올려달라"고 했다간 인플루언서가 바로 거절하거나, 최악의 경우 행정처분 대상이 됩니다.
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card">
+    <div class="q-head"><div class="q-num pixel">Q3</div><div class="q-term">推し活</div></div>
+    <p class="q-text">일본 팬덤 마케팅의 중심이 된 이 말. 우리 브랜드를 '推し'로 만들면 매출이 따라옵니다. 무슨 뜻?</p>
+    <div class="opts" data-answer="2">
+      <button class="opt">① 밀어내기 판매 (재고떨이)</button>
+      <button class="opt">② 추천 알고리즘</button>
+      <button class="opt">③ 최애를 응원하는 활동 (덕질)</button>
+    </div>
+    <div class="explain">
+      <b>정답 ③ 최애 응원 활동(おしかつ).</b> 좋아하는 대상에 돈·시간을 아끼지 않는 일본 소비의 거대 흐름이에요. 브랜드가 '推される(최애가 되는)' 존재가 되면, 가격이 아니라 애정으로 팔립니다. 일본 진출의 진짜 목표가 바로 이거예요.
+    </div>
+  </div>
+
+  <!-- TEASE → 강의 연결 -->
+  <div class="tease">
+    <span class="pxheart pixel">♥</span>
+    <h3>神コスパ · 爆買い · UGC · インプレゾンビ …<br><span class="hl">나머지가 궁금하다면, 이 강의를 주목!</span></h3>
+    <p>10차시 동안 일본 현지 마케팅 신조어와 실무를 직접 다룹니다. 어설픈 번역 강의가 아니라, 일본 현지를 직접 아는 강의예요.</p>
+    <a href="#apply" class="cta">강의 신청하기 →</a>
+  </div>
+
+  <!-- 근거 -->
+  <section>
+    <div class="sec-head"><span>🌸</span><h2>왜 이 강의가 필요할까</h2></div>
+    <div class="why">
+      <p class="bubble">광고부터 돌리면, 일본에선 망합니다.</p>
+      <p class="big">일본어는 되는데, 일본에서 어떻게 파는지는 아무도 안 가르쳐준다.</p>
+      <p>일본은 한국과 소비 문화, 결제 습관, SNS 생태계가 전혀 다릅니다. LINE이 광고 노출 1위, @cosme가 화장품 구매의 시작점, 라쿠텐·Qoo10이 EC의 중심 — 한국 강의에는 없는 영역이죠.</p>
+      <p>이 과정은 가상의 비건 스킨케어 브랜드 <b>'moru'</b>를 실제로 일본에 진출시키는 PBL(프로젝트 기반 학습)입니다. 수료하면 면접에서 바로 꺼낼 수 있는 <b>'일본 진출 마케팅 포트폴리오 1세트'</b>가 손에 남습니다.</p>
+    </div>
+  </section>
+
+  <!-- 차별점 -->
+  <section>
+    <div class="sec-head"><span>🏆</span><h2>이 과정의 3가지 차별점</h2></div>
+    <div class="diff-grid">
+      <div class="diff">
+        <div class="ico">🛍️</div>
+        <div class="n pixel">POINT 01</div>
+        <h4>일본 현지 플랫폼 실무</h4>
+        <p>LINE(광고 노출 1위)·@cosme·라쿠텐·Qoo10 등 한국 강의에 없는 영역을 직접 다룹니다.</p>
+      </div>
+      <div class="diff">
+        <div class="ico">🖥️</div>
+        <div class="n pixel">POINT 02</div>
+        <h4>일본 웹 UI 정복</h4>
+        <p>복잡한 일본 백오피스를 한국어 해설로 직접 다루는 핸즈온 실습.</p>
+      </div>
+      <div class="diff">
+        <div class="ico">✉️</div>
+        <div class="n pixel">POINT 03</div>
+        <h4>비즈니스 일본어</h4>
+        <p>"일본어 안다"와 "경어 섭외 메일 쓸 줄 안다"는 완전히 별개의 스킬입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 산출물 -->
+  <section>
+    <div class="sec-head"><span>📁</span><h2>수료 후 완성되는 포트폴리오</h2></div>
+    <div class="outputs">
+      <div class="out"><span class="ico">📄</span><div><h4>일본 시장 리뷰 분석 리포트</h4><p>@cosme 기반 소비자 인사이트</p></div></div>
+      <div class="out"><span class="ico">💬</span><div><h4>LINE 공식계정 운영 기획서</h4><p>광고 노출 1위 채널 전략</p></div></div>
+      <div class="out"><span class="ico">🛒</span><div><h4>EC 진출 전략 + 세일 캘린더</h4><p>라쿠텐·메가와리 공략</p></div></div>
+      <div class="out"><span class="ico">✉️</span><div><h4>인플루언서 섭외 메일·제안서</h4><p>경어 비즈니스 일본어</p></div></div>
+      <div class="out"><span class="ico">📊</span><div><h4>콘텐츠 현지화 세트 / 대시보드</h4><p>KPI·CPA·ROAS 성과 측정</p></div></div>
+      <div class="out"><span class="ico">🗂️</span><div><h4>통합 마케팅 포트폴리오</h4><p>면접에서 바로 꺼내는 1세트</p></div></div>
+    </div>
+  </section>
+
+  <!-- 최종 CTA -->
+  <section id="apply">
+    <div class="final">
+      <div class="sakura-row" id="sakuraRow2"></div>
+      <h2>일본을, 다르게 팔 준비됐나요?</h2>
+      <p>5~8분 짧은 데모 영상 · 워크북 · 실습 제출 · AI/모범답안 피드백</p>
+      <a href="#" class="cta" onclick="return false">강의 신청하기 →</a>
+      <p class="note">※ 가상 브랜드 moru로 진행하는 10차시 PBL 과정입니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="torii">⛩️</span>
+    어설픈 번역 강의가 아니라, 일본 현지를 직접 아는 강의.<br>
+    moru ／ 日本市場マーケティング実務
+  </footer>
+
+</div>
+
+<script>
+// 퀴즈 로직
+document.querySelectorAll('.quiz-card').forEach(card=>{
+  const opts=card.querySelector('.opts');
+  const answer=parseInt(opts.dataset.answer);
+  const explain=card.querySelector('.explain');
+  const buttons=opts.querySelectorAll('.opt');
+  buttons.forEach((btn,i)=>{
+    btn.addEventListener('click',()=>{
+      buttons.forEach(b=>b.disabled=true);
+      if(i===answer){btn.classList.add('correct');}
+      else{btn.classList.add('wrong');buttons[answer].classList.add('correct');}
+      explain.classList.add('show');
+    });
+  });
+});
+
+// 픽셀 벚꽃 SVG
+const sakuraSVG=`<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<rect x="6" y="1" width="4" height="3" fill="#F7B8D2"/><rect x="5" y="2" width="6" height="3" fill="#FCDCE8"/>
+<rect x="1" y="6" width="3" height="4" fill="#F7B8D2"/><rect x="2" y="5" width="3" height="6" fill="#FCDCE8"/>
+<rect x="12" y="6" width="3" height="4" fill="#F7B8D2"/><rect x="11" y="5" width="3" height="6" fill="#FCDCE8"/>
+<rect x="6" y="12" width="4" height="3" fill="#F7B8D2"/><rect x="5" y="11" width="6" height="3" fill="#FCDCE8"/>
+<rect x="3" y="3" width="3" height="3" fill="#FCDCE8"/><rect x="10" y="3" width="3" height="3" fill="#FCDCE8"/>
+<rect x="3" y="10" width="3" height="3" fill="#FCDCE8"/><rect x="10" y="10" width="3" height="3" fill="#FCDCE8"/>
+<rect x="6" y="6" width="4" height="4" fill="#E84B8A"/>
+</svg>`;
+['sakuraRow','sakuraRow2'].forEach(id=>{
+  const row=document.getElementById(id);
+  if(row)for(let i=0;i<5;i++){const s=document.createElement('span');s.className='sakura';s.innerHTML=sakuraSVG;row.appendChild(s);}
+});
+
+// 떨어지는 꽃잎
+const petalSVG=`<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<rect x="6" y="2" width="4" height="10" fill="#F7B8D2"/><rect x="4" y="4" width="8" height="6" fill="#FCDCE8"/>
+<rect x="5" y="3" width="6" height="8" fill="#F9C9DD"/><rect x="7" y="5" width="2" height="4" fill="#F7B8D2"/></svg>`;
+const petalBox=document.getElementById('petals');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='petal';
+    p.innerHTML=petalSVG;
+    p.style.left=Math.random()*100+'vw';
+    const dur=7+Math.random()*8;
+    p.style.animationDuration=dur+'s';
+    p.style.animationDelay=-Math.random()*dur+'s';
+    const sz=10+Math.random()*10;
+    p.style.width=sz+'px';p.style.height=sz+'px';
+    petalBox.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
